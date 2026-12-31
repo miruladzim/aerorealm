@@ -5,57 +5,70 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Military Hangar · AeroRealm</title>
   <link rel="icon" href="data:,">
-  <script type="module" crossorigin src="./assets/military-ChK26MNH.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/military-9XRTgnxy.css">
+  <script type="module" crossorigin src="./assets/military-JoucV1lk.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/military-CACgxmxJ.css">
 </head>
 <body>
-  <header class="top">
-    <a class="back" href="../">← AeroRealm game</a>
-    <h1>Military hangar</h1>
-  </header>
-  <main class="hangar">
-    <nav class="fleet" aria-label="Aircraft models"></nav>
-    <section class="exhibit" aria-labelledby="aircraft">
-      <div class="details" aria-live="polite">
-        <p id="operator"></p>
-        <h2 id="aircraft"></h2>
-        <p id="livery"></p>
-        <p id="description"></p>
-        <a id="reference" target="_blank" rel="noreferrer">Livery reference ↗</a>
+  <main class="showroom">
+    <div class="viewport">
+      <canvas id="stage" aria-label="3D aircraft preview. Drag to orbit and scroll or pinch to zoom."></canvas>
+      <p id="unavailable" hidden>3D preview requires WebGL.</p>
+    </div>
+    <header class="top">
+      <a class="back" href="../">← AeroRealm game</a>
+      <p id="count" aria-hidden="true"></p>
+    </header>
+    <img id="emblem" alt="" hidden>
+    <button type="button" class="step" id="previous" aria-label="Previous aircraft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button>
+    <button type="button" class="step" id="next" aria-label="Next aircraft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button>
+    <section class="title" aria-labelledby="aircraft" aria-live="polite">
+      <p id="operator"></p>
+      <h1 id="aircraft"></h1>
+      <p id="livery"></p>
+    </section>
+    <nav class="fleet" aria-label="Aircraft"></nav>
+    <div class="openers">
+      <button type="button" id="show-details" aria-expanded="false" aria-controls="details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 11v5M12 7.9v.2"/></svg>Details</button>
+      <button type="button" id="show-controls" aria-expanded="false" aria-controls="controls"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h9m4 0h5M3 16h4m4 0h10M14 6v4M9 14v4"/></svg>Controls</button>
+    </div>
+    <aside class="panel" id="details" aria-label="Details" hidden>
+      <p id="description"></p>
+      <dl id="figures"></dl>
+      <a id="reference" target="_blank" rel="noreferrer">Livery reference ↗</a>
+      <a id="download" hidden></a>
+    </aside>
+    <aside class="panel" id="controls" aria-label="Controls" hidden>
+      <div class="views" role="group" aria-label="Camera angle">
+        <button type="button" data-view="quarter">3/4</button>
+        <button type="button" data-view="side">Side</button>
+        <button type="button" data-view="front">Front</button>
+        <button type="button" data-view="top">Top</button>
+        <button type="button" data-view="rear">Rear</button>
       </div>
-      <div class="viewport">
-        <canvas id="stage" aria-label="3D aircraft preview. Drag to orbit and scroll or pinch to zoom."></canvas>
-        <p id="unavailable" hidden>3D preview requires WebGL.</p>
-      </div>
-      <div class="tools">
-        <div class="views" role="group" aria-label="Camera angle">
-          <button type="button" data-view="quarter">3/4</button>
-          <button type="button" data-view="side">Side</button>
-          <button type="button" data-view="front">Front</button>
-          <button type="button" data-view="top">Top</button>
-          <button type="button" data-view="rear">Rear</button>
-        </div>
-        <div id="moving" class="moving" role="group" aria-label="Moving parts" hidden>
-          <button type="button" id="gear" aria-pressed="false">Raise gear</button>
-          <button type="button" id="surfaces">Move surfaces</button>
+      <div id="paint" class="choices" role="group" aria-label="Livery" hidden></div>
+      <div id="moving" hidden>
+        <div class="switches" role="group" aria-label="Switches">
+          <button type="button" id="spin" aria-pressed="false">Auto-rotate</button>
+          <button type="button" id="gear" aria-pressed="false">Gear up</button>
           <button type="button" id="afterburner" aria-pressed="false">Afterburner</button>
-          <button type="button" id="engines" aria-pressed="false" hidden>Start engines</button>
-          <button type="button" id="ramp" aria-pressed="false" hidden>Lower ramp</button>
-          <button type="button" id="cannon">Fire cannon</button>
-          <button type="button" id="missile">Fire missile</button>
-          <button type="button" id="flares">Flares</button>
-          <button type="button" id="gunfire">Take gunfire</button>
-          <button type="button" id="dodge">Dodge missile</button>
-          <button type="button" id="struck">Missile hit</button>
-          <button type="button" id="eject">Eject</button>
-          <button type="button" id="repair" hidden>Repair</button>
-          <button type="button" id="flyby">Fly past</button>
+          <button type="button" id="engines" aria-pressed="false" hidden>Engines</button>
+          <button type="button" id="ramp" aria-pressed="false" hidden>Ramp down</button>
           <button type="button" id="detail" aria-pressed="false">Low detail</button>
         </div>
-        <div id="paint" class="views" role="group" aria-label="Livery" hidden></div>
-        <a id="download" hidden></a>
+        <div class="actions" role="group" aria-label="Actions">
+          <button type="button" id="surfaces"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9c6-3 12-3 18 0M12 13v7m0 0-3-3m3 3 3-3"/></svg>Move flaps</button>
+          <button type="button" id="flyby"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l7 3 3 7 8-17ZM10 14l4-4"/></svg>Fly past</button>
+          <button type="button" id="cannon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v5m0 8v5M3 12h5m8 0h5M12 11.9v.2"/></svg>Cannon</button>
+          <button type="button" id="missile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4c-5 0-8 2-11 6l5 5c4-3 6-6 6-11ZM9 10l-4 1 3 3m6 1-1 4-3-3m-3 1-3 3"/></svg>Missile</button>
+          <button type="button" id="flares"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v5M5.6 5.6 9 9m9.4-3.4L15 9M4 14h4m12 0h-4M12 13v8"/></svg>Flares</button>
+          <button type="button" id="dodge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20c0-9 14-5 14-15m0 0-4 4m4-4 3 4"/></svg>Dodge</button>
+          <button type="button" id="gunfire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM9 9v.1M15 11v.1M11 15v.1"/></svg>Take gunfire</button>
+          <button type="button" id="struck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2 6 6-2-4 5 4 5-6-2-2 6-2-6-6 2 4-5-4-5 6 2z"/></svg>Missile hit</button>
+          <button type="button" id="eject"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 5 13h14L12 4ZM5 18h14"/></svg>Eject</button>
+          <button type="button" id="repair" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 3v4h-4"/></svg>Repair</button>
+        </div>
       </div>
-    </section>
+    </aside>
   </main>
 </body>
 </html>
