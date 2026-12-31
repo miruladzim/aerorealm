@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Military Hangar · AeroRealm</title>
+  <link rel="icon" href="data:,">
+  <script type="module" crossorigin src="./assets/military-DStXXulN.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/military-9XRTgnxy.css">
+</head>
+<body>
+  <header class="top">
+    <a class="back" href="../">← AeroRealm game</a>
+    <h1>Military hangar</h1>
+  </header>
+  <main class="hangar">
+    <nav class="fleet" aria-label="Aircraft models"></nav>
+    <section class="exhibit" aria-labelledby="aircraft">
+      <div class="details" aria-live="polite">
+        <p id="operator"></p>
+        <h2 id="aircraft"></h2>
+        <p id="livery"></p>
+        <p id="description"></p>
+        <a id="reference" target="_blank" rel="noreferrer">Livery reference ↗</a>
+      </div>
+      <div class="viewport">
+        <canvas id="stage" aria-label="3D aircraft preview. Drag to orbit and scroll or pinch to zoom."></canvas>
+        <p id="unavailable" hidden>3D preview requires WebGL.</p>
+      </div>
+      <div class="tools">
+        <div class="views" role="group" aria-label="Camera angle">
+          <button type="button" data-view="quarter">3/4</button>
+          <button type="button" data-view="side">Side</button>
+          <button type="button" data-view="front">Front</button>
+          <button type="button" data-view="top">Top</button>
+          <button type="button" data-view="rear">Rear</button>
+        </div>
+        <div id="moving" class="moving" role="group" aria-label="Moving parts" hidden>
+          <button type="button" id="gear" aria-pressed="false">Raise gear</button>
+          <button type="button" id="surfaces">Move surfaces</button>
+          <button type="button" id="afterburner" aria-pressed="false">Afterburner</button>
+          <button type="button" id="engines" aria-pressed="false" hidden>Start engines</button>
+          <button type="button" id="ramp" aria-pressed="false" hidden>Lower ramp</button>
+          <button type="button" id="cannon">Fire cannon</button>
+          <button type="button" id="missile">Fire missile</button>
+          <button type="button" id="flares">Flares</button>
+          <button type="button" id="gunfire">Take gunfire</button>
+          <button type="button" id="dodge">Dodge missile</button>
+          <button type="button" id="struck">Missile hit</button>
+          <button type="button" id="eject">Eject</button>
+          <button type="button" id="repair" hidden>Repair</button>
+          <button type="button" id="flyby">Fly past</button>
+          <button type="button" id="detail" aria-pressed="false">Low detail</button>
+        </div>
+        <div id="paint" class="views" role="group" aria-label="Livery" hidden></div>
+        <a id="download" hidden></a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
