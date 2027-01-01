@@ -1,12 +1,12 @@
 <!doctype html>
-<html data-stock="aircraft-35b09761/" lang="en">
+<html data-stock="aircraft-f586fffe/" lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Military Hangar · AeroRealm</title>
   <link rel="icon" href="data:,">
-  <script type="module" crossorigin src="./assets/military-pIXPtJS9.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/military-BEcz4M0E.css">
+  <script type="module" crossorigin src="./assets/military-_Rf_BuNO.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/military-DB9p1MKc.css">
 </head>
 <body>
   <main class="showroom">
@@ -27,6 +27,7 @@
       <h1 id="aircraft"></h1>
       <p id="livery"></p>
     </section>
+    <p id="flying" aria-live="polite"></p>
     <nav class="fleet" aria-label="Aircraft"></nav>
     <div class="openers">
       <button type="button" id="show-details" aria-expanded="false" aria-controls="details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 11v5M12 7.9v.2"/></svg>Details</button>
@@ -67,6 +68,18 @@
           <button type="button" id="struck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2 6 6-2-4 5 4 5-6-2-2 6-2-6-6 2 4-5-4-5 6 2z"/></svg>Missile hit</button>
           <button type="button" id="eject"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 5 13h14L12 4ZM5 18h14"/></svg>Eject</button>
           <button type="button" id="repair" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 3v4h-4"/></svg>Repair</button>
+        </div>
+        <div id="manoeuvres" hidden>
+          <h2>Manoeuvres</h2>
+          <div class="actions" role="group" aria-label="Manoeuvres">
+            <button type="button" data-manoeuvre="cobra"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17h7c4 0 3-11 5-11s1 11 4 11h4"/></svg>Cobra</button>
+            <button type="button" data-manoeuvre="tailslide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20c6 0 7-5 7-16m0 0-3 3m3-3 3 3M15 8v11m0 0-2.5-2.5m2.5 2.5 2.5-2.5"/></svg>Tail slide</button>
+            <button type="button" data-manoeuvre="kulbit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18h9a5.5 5.5 0 1 0-5-7.5M11 18h11"/></svg>Kulbit</button>
+            <button type="button" data-manoeuvre="jturn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h11a5.5 5.5 0 0 0 0-11H5m0 0 3-3M5 7l3 3"/></svg>J-turn</button>
+            <button type="button" data-manoeuvre="roll"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20M8 8c0-3 7-3 7 4s-7 7-7 4m0 0-2 2m2-2 2 2"/></svg>Aileron roll</button>
+            <button type="button" data-manoeuvre="barrel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16c4 0 4-9 7-9s3 9 0 9 2-9 6-9 3 9 0 9 3-9 7-9"/></svg>Barrel roll</button>
+            <button type="button" data-manoeuvre="display"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Full display</button>
+          </div>
         </div>
       </div>
     </aside>
